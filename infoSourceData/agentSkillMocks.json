@@ -1,0 +1,265 @@
+[
+  {
+    "id": "approach-1",
+    "skillBucket": "approach",
+    "summary": "Open by aligning KP's medical-loss performance with the prospect's multi-state footprint to show immediate budget impact.",
+    "quote": "KP's integrated care delivery lowered avoidable admissions by 18% across the West region heavy manufacturing cohort.",
+    "keywords": [
+      "medical-loss",
+      "manufacturing",
+      "integration"
+    ],
+    "region": "West",
+    "market": "Manufacturing",
+    "documentOwner": "Enterprise Sales Enablement",
+    "lastUpdated": "2025-10-12",
+    "citation": {
+      "sourceTitle": "2025 Manufacturing Value Playbook",
+      "url": "https://infosource.kp.org/assets/manufacturing-value-playbook.pdf",
+      "region": "West",
+      "documentOwner": "Enterprise Sales Enablement",
+      "lastUpdated": "2025-10-12"
+    }
+  },
+  {
+    "id": "approach-2",
+    "skillBucket": "approach",
+    "summary": "Frame the first meeting as a joint readiness lab that surfaces workforce risks within 48 hours.",
+    "quote": "The readiness lab uses KP's bench of actuaries plus the customer's HRIS export to stage tailored mitigation plans.",
+    "keywords": [
+      "readiness lab",
+      "actuarial",
+      "HRIS"
+    ],
+    "region": "National",
+    "market": "Cross-industry",
+    "documentOwner": "National Accounts",
+    "lastUpdated": "2025-09-03",
+    "citation": {
+      "sourceTitle": "National Accounts Discovery Guide",
+      "url": "https://infosource.kp.org/assets/national-accounts-discovery-guide.pdf",
+      "region": "National",
+      "documentOwner": "National Accounts",
+      "lastUpdated": "2025-09-03"
+    }
+  },
+  {
+    "id": "approach-3",
+    "skillBucket": "approach",
+    "summary": "Lead with a benchmark comparing onsite clinic utilization to peer med-tech employers to spotlight latent savings.",
+    "quote": "Peers that shifted 22% of urgent visits into onsite clinics captured $4.3M in avoided ER spend last year.",
+    "keywords": [
+      "onsite clinic",
+      "benchmark",
+      "ER avoidance"
+    ],
+    "region": "Southwest",
+    "market": "MedTech",
+    "documentOwner": "Health Transformation Office",
+    "lastUpdated": "2025-06-10",
+    "citation": {
+      "sourceTitle": "MedTech Onsite Clinic Benchmarks",
+      "url": "https://infosource.kp.org/assets/medtech-onsite-benchmarks.pdf",
+      "region": "Southwest",
+      "documentOwner": "Health Transformation Office",
+      "lastUpdated": "2025-06-10"
+    }
+  },
+  {
+    "id": "impress-1",
+    "skillBucket": "impress",
+    "summary": "Highlight KP's AI-augmented nurse line that closes 72% of navigation requests without external referrals.",
+    "quote": "AI triage fused with clinical RNs compresses time-to-answer from 28 minutes to 7 minutes for aerospace employers.",
+    "keywords": [
+      "AI triage",
+      "nurse line",
+      "navigation"
+    ],
+    "region": "National",
+    "market": "Aerospace",
+    "documentOwner": "Clinical Navigation",
+    "lastUpdated": "2025-11-19",
+    "citation": {
+      "sourceTitle": "AI Navigation Outcomes Brief",
+      "url": "https://infosource.kp.org/assets/ai-navigation-outcomes.pdf",
+      "region": "National",
+      "documentOwner": "Clinical Navigation",
+      "lastUpdated": "2025-11-19"
+    }
+  },
+  {
+    "id": "impress-2",
+    "skillBucket": "impress",
+    "summary": "Show the Epic Everywhere data feed that syncs KP clinical events back into the customer's population health stack within 6 hours.",
+    "quote": "Finance teams favor the shared data layer because it eliminates shadow feeds from three different TPAs.",
+    "keywords": [
+      "Epic",
+      "population health",
+      "data feed"
+    ],
+    "region": "Northern California",
+    "market": "Technology",
+    "documentOwner": "Digital Integration",
+    "lastUpdated": "2025-05-28",
+    "citation": {
+      "sourceTitle": "Connected Data Advantage Brief",
+      "url": "https://infosource.kp.org/assets/connected-data-advantage.pdf",
+      "region": "Northern California",
+      "documentOwner": "Digital Integration",
+      "lastUpdated": "2025-05-28"
+    }
+  },
+  {
+    "id": "impress-3",
+    "skillBucket": "impress",
+    "summary": "Underscore the broker co-selling cadence that pairs KP actuaries with the prospect's channel partner every renewal.",
+    "quote": "Shared renewal maps reduced quote cycle time by 31% for multi-state retail accounts.",
+    "keywords": [
+      "broker",
+      "renewal",
+      "actuarial"
+    ],
+    "region": "National",
+    "market": "Retail",
+    "documentOwner": "Broker Partnerships",
+    "lastUpdated": "2025-04-17",
+    "citation": {
+      "sourceTitle": "Broker Co-Sell Field Guide",
+      "url": "https://infosource.kp.org/assets/broker-co-sell-field-guide.pdf",
+      "region": "National",
+      "documentOwner": "Broker Partnerships",
+      "lastUpdated": "2025-04-17"
+    }
+  },
+  {
+    "id": "follow-1",
+    "skillBucket": "followUp",
+    "summary": "Send a recap note with a configurable cost-savings waterfall and a 3-sprint pilot plan.",
+    "quote": "Week 1 is data validation, Week 2 is underwriting overlays, Week 3 is executive calibration.",
+    "keywords": [
+      "pilot",
+      "recap",
+      "sprints"
+    ],
+    "region": "Mid-Atlantic",
+    "market": "Logistics",
+    "documentOwner": "Go-to-Market PMO",
+    "lastUpdated": "2025-07-22",
+    "citation": {
+      "sourceTitle": "Opportunity Follow-Up Playbook",
+      "url": "https://infosource.kp.org/assets/opportunity-follow-up-playbook.pdf",
+      "region": "Mid-Atlantic",
+      "documentOwner": "Go-to-Market PMO",
+      "lastUpdated": "2025-07-22"
+    }
+  },
+  {
+    "id": "follow-2",
+    "skillBucket": "followUp",
+    "summary": "Offer a follow-up workshop that pairs KP pharmacy leads with the customer's PBM advisor to stress-test GLP-1 controls.",
+    "quote": "Position it as a 90-minute sprint with joint ownership of the mitigation tracker.",
+    "keywords": [
+      "GLP-1",
+      "pharmacy",
+      "PBM"
+    ],
+    "region": "Southeast",
+    "market": "Hospitality",
+    "documentOwner": "Pharmacy Solutions",
+    "lastUpdated": "2025-08-30",
+    "citation": {
+      "sourceTitle": "GLP-1 Containment Workshop Kit",
+      "url": "https://infosource.kp.org/assets/glp1-workshop-kit.pdf",
+      "region": "Southeast",
+      "documentOwner": "Pharmacy Solutions",
+      "lastUpdated": "2025-08-30"
+    }
+  },
+  {
+    "id": "follow-3",
+    "skillBucket": "followUp",
+    "summary": "Send a curated bundle of compliance-ready citations the day after the meeting with footnote callouts already formatted.",
+    "quote": "Pair each citation with a suggested narrative so the buyer can paste directly into their exec brief.",
+    "keywords": [
+      "citations",
+      "compliance",
+      "exec brief"
+    ],
+    "region": "Northwest",
+    "market": "Public Sector",
+    "documentOwner": "Regulated Markets",
+    "lastUpdated": "2025-03-05",
+    "citation": {
+      "sourceTitle": "Compliance-Ready Follow-Up Kit",
+      "url": "https://infosource.kp.org/assets/compliance-follow-up-kit.pdf",
+      "region": "Northwest",
+      "documentOwner": "Regulated Markets",
+      "lastUpdated": "2025-03-05"
+    }
+  },
+  {
+    "id": "finetune-1",
+    "skillBucket": "finetune",
+    "summary": "Avoid over-indexing on unit cost without matching KP's clinical governance guardrails.",
+    "quote": "Procurement teams respond better when governance artifacts are shared with finance up front.",
+    "keywords": [
+      "governance",
+      "procurement"
+    ],
+    "region": "National",
+    "market": "Finance",
+    "documentOwner": "Value Strategy",
+    "lastUpdated": "2025-08-15",
+    "citation": {
+      "sourceTitle": "CFO Risk Mitigation Notes",
+      "url": "https://infosource.kp.org/assets/cfo-risk-mitigation.pdf",
+      "region": "National",
+      "documentOwner": "Value Strategy",
+      "lastUpdated": "2025-08-15"
+    }
+  },
+  {
+    "id": "finetune-2",
+    "skillBucket": "finetune",
+    "summary": "Prepare for Q&A on how KP handles AI governance and PHI protections across Azure tenants.",
+    "quote": "Reference the Azure Landing Zone attestation and KP's internal AI review board charter.",
+    "keywords": [
+      "AI governance",
+      "PHI",
+      "Azure"
+    ],
+    "region": "National",
+    "market": "Technology",
+    "documentOwner": "Digital Trust",
+    "lastUpdated": "2025-12-01",
+    "citation": {
+      "sourceTitle": "AI Governance FAQ",
+      "url": "https://infosource.kp.org/assets/ai-governance-faq.pdf",
+      "region": "National",
+      "documentOwner": "Digital Trust",
+      "lastUpdated": "2025-12-01"
+    }
+  },
+  {
+    "id": "finetune-3",
+    "skillBucket": "finetune",
+    "summary": "Rehearse answers on how KP's shared-risk corridors kick in when utilization deviates beyond 4%.",
+    "quote": "Finance leaders appreciate that KP publishes the trigger math inside the MSA appendix.",
+    "keywords": [
+      "risk corridor",
+      "finance",
+      "MSA"
+    ],
+    "region": "Midwest",
+    "market": "Manufacturing",
+    "documentOwner": "Enterprise Contracting",
+    "lastUpdated": "2025-05-02",
+    "citation": {
+      "sourceTitle": "Shared-Risk FAQ",
+      "url": "https://infosource.kp.org/assets/shared-risk-faq.pdf",
+      "region": "Midwest",
+      "documentOwner": "Enterprise Contracting",
+      "lastUpdated": "2025-05-02"
+    }
+  }
+]

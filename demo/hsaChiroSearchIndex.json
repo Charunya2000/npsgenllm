@@ -1,0 +1,159 @@
+{
+  "name": "hsa-chiro-requirements-index",
+  "fields": [
+    {
+      "name": "id",
+      "type": "Edm.String",
+      "key": true,
+      "searchable": false,
+      "filterable": true
+    },
+    {
+      "name": "title",
+      "type": "Edm.String",
+      "searchable": true,
+      "filterable": true,
+      "sortable": true
+    },
+    {
+      "name": "description",
+      "type": "Collection(Edm.String)",
+      "searchable": true,
+      "filterable": false
+    },
+    {
+      "name": "goals",
+      "type": "Collection(Edm.String)",
+      "searchable": true,
+      "filterable": false
+    },
+    {
+      "name": "background",
+      "type": "Collection(Edm.String)",
+      "searchable": true,
+      "filterable": false
+    },
+    {
+      "name": "assumptions",
+      "type": "Collection(Edm.String)",
+      "searchable": true,
+      "filterable": false
+    },
+    {
+      "name": "requirementName",
+      "type": "Edm.String",
+      "searchable": true,
+      "filterable": true,
+      "sortable": true
+    },
+    {
+      "name": "requirementDescription",
+      "type": "Edm.String",
+      "searchable": true,
+      "filterable": false
+    },
+    {
+      "name": "importance",
+      "type": "Edm.String",
+      "searchable": false,
+      "filterable": true,
+      "sortable": true,
+      "facetable": true
+    },
+    {
+      "name": "components",
+      "type": "Edm.String",
+      "searchable": true,
+      "filterable": true,
+      "facetable": true
+    },
+    {
+      "name": "comments",
+      "type": "Collection(Edm.String)",
+      "searchable": true,
+      "filterable": false
+    },
+    {
+      "name": "flowName",
+      "type": "Edm.String",
+      "searchable": true,
+      "filterable": true,
+      "facetable": true
+    },
+    {
+      "name": "steps",
+      "type": "Collection(Edm.String)",
+      "searchable": true,
+      "filterable": false
+    },
+    {
+      "name": "additionalInfo",
+      "type": "Edm.String",
+      "searchable": true,
+      "filterable": false
+    },
+    {
+      "name": "payloadJson",
+      "type": "Edm.String",
+      "searchable": true,
+      "filterable": false
+    },
+    {
+      "name": "content",
+      "type": "Edm.String",
+      "searchable": true,
+      "filterable": false
+    }
+  ],
+  "suggesters": [
+    {
+      "name": "req-suggester",
+      "searchMode": "analyzingInfixMatching",
+      "sourceFields": [
+        "requirementName",
+        "flowName",
+        "title"
+      ]
+    }
+  ],
+  "semantic": {
+    "configurations": [
+      {
+        "name": "hsa-chiro-config",
+        "prioritizedFields": {
+          "titleField": {
+            "fieldName": "title"
+          },
+          "prioritizedContentFields": [
+            {
+              "fieldName": "requirementDescription"
+            },
+            {
+              "fieldName": "description"
+            },
+            {
+              "fieldName": "additionalInfo"
+            }
+          ],
+          "prioritizedKeywordsFields": [
+            {
+              "fieldName": "requirementName"
+            },
+            {
+              "fieldName": "flowName"
+            },
+            {
+              "fieldName": "components"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "corsOptions": {
+    "allowedOrigins": [
+      "*"
+    ],
+    "maxAgeInSeconds": 60
+  }
+}

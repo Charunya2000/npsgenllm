@@ -1,0 +1,103 @@
+{
+  "documentTitle": "HSA Chiro Requirements",
+  "sections": [
+    {
+      "title": "UI Component Detail",
+      "formatting": ["red star", "green star"],
+      "content": "Existing Component Changes",
+      "subsections": [
+        {
+          "title": "Flow ABC",
+          "steps": [
+            "Based on response from GET- /rqr/soldquotes. If isChiroQuoteMappingPresent",
+            "then display 'Next' button else Display 'Finish' button.",
+            "On click of Next display Associate Chiro Modal.(Refer wireframe).",
+            "On click of finish, send chiro mapping details in \"chiro_mapping\" section of the payload."
+          ],
+          "samplePayload": {
+            "login_name": "abc",
+            "original_rqr_details": [
+              {
+                "rqr_id": 123456,
+                "quote_id": 123456,
+                "instruction_set_id": "123456",
+                "revenue_allocation": 1
+              }
+            ],
+            "warsk_mapping": [
+              {
+                "quote_id": 31909272,
+                "warsk_quote_id": 31909273
+              }
+            ],
+            "chiro_mapping": [
+              {
+                "associated_chiro_quote_id": 1234,
+                "mapped_chiro_quote_id": 5679
+              }
+            ]
+          }
+        },
+        {
+          "title": "Flow DEF",
+          "subsections": [
+            {
+              "title": "Displaying Modal",
+              "details": "In following conditions display the associate chiro modal",
+              "conditions": [
+                "if the chiro quote in sold rqr is mapped to \"None\" and Sold RQR has more chiro quote than Starting RQR then enable next button to display Associate Chiro Modal",
+                "if the chiro quote in sold rqr is mapped to a chiro quote in Starting and both Starting and Sold RQR has same no of chiro quote."
+              ]
+            },
+            {
+              "title": "Chiro Association Modal",
+              "details": [
+                "In the Mapped Chiro Quote- display Sold RQR Quote which is mapped to None (or) mapped to a chiro quote from Starting Quote.",
+                "In the Associate Chiro- Display the sold quote which is mapped to a chiro quote from Starting RQR and having a value in \"chiro_comm_match_quote_id\" in the /soldquote service."
+              ]
+            }
+          ],
+          "additionalInfo": "Mapping values set in the chiro association modal should be sent as part of sold process service in the \"chiro_mapping\" section of the payload.",
+          "samplePayload": {
+            "login_name": "def",
+            "sold_rqr_mapping": [
+              {
+                "rqr_id": 1234,
+                "sold_rqr_id": 4567
+              }
+            ],
+            "sold_quote_mapping": [
+              {
+                "quote_id": 12345,
+                "sold_quote_id": 475689,
+                "instruction_set_id": "adadadadff151"
+              }
+            ],
+            "warsk_mapping": [
+              {
+                "quote_id": 12345,
+                "warsk_quote_id": 12345
+              }
+            ],
+            "chiro_mapping": [
+              {
+                "associated_chiro_quote_id": 1234,
+                "mapped_chiro_quote_id": 5679
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "New Component Requirements",
+      "formatting": ["red star", "green star"],
+      "content": ""
+    },
+    {
+      "title": "UI → API Sequencing",
+      "formatting": ["blue star"],
+      "content": ""
+    }
+  ]
+}

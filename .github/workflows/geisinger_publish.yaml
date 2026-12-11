@@ -1,0 +1,30 @@
+name: Pull and Transfer Docker Image
+
+on:
+  workflow_dispatch:
+    inputs:
+      image_tag:
+        description: "Docker image tag to pull"
+        required: true
+        type: string
+
+jobs:
+  pull_and_save_image:
+    runs-on: self-hosted
+    steps:
+      - name: Pull Docker image
+        run: docker pull dockerdev.devopsrepo.kp.org/hpts-aisvc/aiplatform:${{ github.event.inputs.image_tag }}
+
+      - name: Save Docker image to tar file
+        run: docker save dockerdev.devopsrepo.kp.org/hpts-aisvc/aiplatform:${{ github.event.inputs.image_tag }} -o aiplatform_${{ github.event.inputs.image_tag }}.tar
+
+      # This step uploads a Docker image tarball as a GitHub Actions artifact.
+      # It uses the 'actions/upload-artifact@v3' action to store the file generated in a previous step.
+      # The artifact is named 'image-tar', and the file path is dynamically constructed using the image tag
+      # provided in the workflow input (github.event.inputs.image_tag).
+      # This allows the image tarball to be downloaded later from the workflow run artifacts.
+      - name: Upload image tar as artifact
+        uses: actions/upload-artifact@v3
+        with:
+          name: image-tar
+          path: aiplatform_${{ github.event.inputs.image_tag }}.tar

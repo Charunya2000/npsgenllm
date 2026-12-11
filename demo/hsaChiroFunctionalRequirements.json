@@ -1,0 +1,208 @@
+{
+  "title": "NPG3-8533: HSA Chiro | Sold Process",
+  "Description": [
+    "What is the feature being requested? Allow users to map unassociated chiro rates to the associated chiro rates during during the sold process, similar to the existing process in Mark of Sale",
+    "What does the feature do? Makes it so the system copies chiro rates from the associated chiro quote(s) to the unassociated chiro quote(s) when needed."
+  ],
+  "Goals": [
+    "Why are we building this feature? What is the business value? For HSA plans, they will have an additional HMO chiro plan that goes with Medicare. These rates should match the HSA Chiro rates and currently users have to manually override in 1.0.",
+    "Why do users want this feature? What pain point is it addressing? Users currently cannot match the chiro rates using NPS 2.0",
+    "What does success look like? Users can map chiro rates for unassociated chiro plans to associated chiro plans and have the rates match.",
+    "What is the target release date for the feature? What is driving that date? TBD",
+    "What does MVP look like? When there is at least 1 associated chiro plan, system will allow users to map any unassociated chiro plans to the associated and have the rates match."
+  ],
+  "Background and strategic fit": [
+    "Where is the feature used? NPS 2.0",
+    "What data do we have to support the development of this feature? N/A",
+    "How many current users will need this feature? How much are they worth to the business? All CA users",
+    "How often will the feature be used? This will be used for HSA Plans that have Chiro and Medicare",
+    "How is this task currently accomplished? What functionality is missing that causes the users to find a workaround?",
+    "Currently, Users have to go to NPS 1.0 and override the rates to match the HSA Chiro plan and then map to \"None\" during the Sold Process",
+    "Where does this feature fit into the user workflow? How does it improve the current flow? Sold Process",
+    "Does this represent an increase in productivity or revenue? Productivity",
+    "Is this feature needed for a specific region or should it be available for all regions? Will this feature be used by National Accounts? CA"
+  ],
+  "Assumptions": [
+    "What is in scope? NPS 2.0",
+    "What is out of scope?"
+  ],
+  "High-Level Functional Requirements": {
+    "description": "Describe high-level functional requirements specific to this feature in the table below. Focus on the functionality instead of the specific steps to achieve the functionality as that will be documented in the epics/user stories associated with this feature.",
+    "tableRows": [
+      {
+        "Name": "HSA Chiro",
+        "Description": "User will be able to map unassociated chiro plans to associated chiro during the sold process. Rates from the associated chiro should be copied to the mapped unassociated Chiro within the RQR",
+        "Importance": "High",
+        "Components and Icons": null,
+        "Comments": null
+      },
+      {
+        "Name": "Associate Chiro Modal: Flows A-C",
+        "Description": "User will be able to map unassociated chiro quote(s) to the associated chiro plan or to \"None\"",
+        "Importance": "Medium",
+        "Components and Icons": "Modal, Dropdown, Selection UI",
+        "Comments": [
+          "No change to Associate Sold Plan Information modal",
+          "User will select Sold Iteration for each Sold Quote",
+          "For the unassociated chiro plan(s), user will choose the same Iteration as they did for the associated chiro",
+          "User will be taken to Associate Chiro modal once they click \"Next\" on the Associate Sold Plan Information modal",
+          "For each unassociated chiro quote, a row will be displayed in the modal",
+          "If there is one unassociated chiro plan, it will auto-populate with the Associated Chiro quote select",
+          "If there are more than one unassociated Chiro quotes, each dropdown will display \"Select Chiro Quote\"",
+          "Dropdown should display all mapped Chiro quotes as well as \"None\" option",
+          "\"None\" will keep whatever rates are currently in that Chiro quote",
+          "Once a user clicks next, system will copy the rates from the selected Chiro plan to the unassociated chiro plan."
+        ]
+      },
+      {
+        "Name": "Associate Chiro Modal: Flows D-F",
+        "Description": "User will be able to map unassociated chiro quote(s) to the associated chiro plan or to \"None\"",
+        "Importance": "Medium",
+        "Components and Icons": "Modal, Dropdown, Selection UI",
+        "Comments": [
+          "No change to Associate Sold Plan Information modal",
+          "User will select Sold Iteration for each Sold Quote",
+          "For the unassociated chiro plan(s), user will choose the same Iteration as they did for the associated chiro",
+          "Associate Chiro Modal",
+          "When Sold mapping a D-F Scenario, if the Sold RQR has more Chiro Quotes than the number of Chiro associations present on the starting RQR, then Associate Chiro Modal will display",
+          "Whether the user sold maps to a starting un-associated chiro or user chooses \"None,\" the system will still take them to the Associate Chiro Modal if the above criteria is met",
+          "Associate Chiro modal will not display if:",
+          "No Chiro association is present on the starting RQR",
+          "Chiro association is present, but associated chiro quotes are mapped one to one to the same number of sold chiro quotes",
+          "User will be taken to Associate Chiro modal once they click \"Next\" on the Associate Sold Plan Information modal",
+          "System will display a row for each Sold Chiro quote that was not sold mapped from a starting RQR associated Chiro quote",
+          "Unassociated Mapped Sold Chiro Quote will display under Mapped Chiro in the modal",
+          "If there is one unassociated mapped chiro quote, it will auto-populate with the Associated Chiro quote in the dropdown",
+          "If there are more than one unassociated mapped Chiro quotes, each dropdown will display \"Select Chiro Quote\""
+        ]
+      },
+      {
+        "Name": "Validations",
+        "Description": "Validations remain unchanged for both Sold Process and Chiro Association",
+        "Importance": "Medium",
+        "Components and Icons": "Validation Rules",
+        "Comments": [
+          "Existing Chiro association includes Rate Tier Validation"
+        ]
+      },
+      {
+        "Name": "Suppress Unassociated Chiro Rates",
+        "Description": "System will display no rates for Chiro Quotes that are not associated when viewing the sold package screen",
+        "Importance": "Low",
+        "Components and Icons": null,
+        "Comments": "Requirement no longer required"
+      }
+    ]
+  },
+  "User interaction and design": {
+    "documentTitle": "HSA Chiro Requirements",
+    "sections": [
+      {
+        "title": "UI Component Detail",
+        "formatting": [
+          "red star",
+          "green star"
+        ],
+        "content": "Existing Component Changes",
+        "subsections": [
+          {
+            "title": "Flow ABC",
+            "steps": [
+              "Based on response from GET- /rqr/soldquotes. If isChiroQuoteMappingPresent",
+              "then display 'Next' button else Display 'Finish' button.",
+              "On click of Next display Associate Chiro Modal.(Refer wireframe).",
+              "On click of finish, send chiro mapping details in \"chiro_mapping\" section of the payload."
+            ],
+            "samplePayload": {
+              "login_name": "abc",
+              "original_rqr_details": [
+                {
+                  "rqr_id": 123456,
+                  "quote_id": 123456,
+                  "instruction_set_id": "123456",
+                  "revenue_allocation": 1
+                }
+              ],
+              "warsk_mapping": [
+                {
+                  "quote_id": 31909272,
+                  "warsk_quote_id": 31909273
+                }
+              ],
+              "chiro_mapping": [
+                {
+                  "associated_chiro_quote_id": 1234,
+                  "mapped_chiro_quote_id": 5679
+                }
+              ]
+            }
+          },
+          {
+            "title": "Flow DEF",
+            "subsections": [
+              {
+                "title": "Displaying Modal",
+                "details": "In following conditions display the associate chiro modal",
+                "conditions": [
+                  "if the chiro quote in sold rqr is mapped to \"None\" and Sold RQR has more chiro quote than Starting RQR then enable next button to display Associate Chiro Modal",
+                  "if the chiro quote in sold rqr is mapped to a chiro quote in Starting and both Starting and Sold RQR has same no of chiro quote."
+                ]
+              },
+              {
+                "title": "Chiro Association Modal",
+                "details": [
+                  "In the Mapped Chiro Quote- display Sold RQR Quote which is mapped to None (or) mapped to a chiro quote from Starting Quote.",
+                  "In the Associate Chiro- Display the sold quote which is mapped to a chiro quote from Starting RQR and having a value in \"chiro_comm_match_quote_id\" in the /soldquote service."
+                ]
+              }
+            ],
+            "additionalInfo": "Mapping values set in the chiro association modal should be sent as part of sold process service in the \"chiro_mapping\" section of the payload.",
+            "samplePayload": {
+              "login_name": "def",
+              "sold_rqr_mapping": [
+                {
+                  "rqr_id": 1234,
+                  "sold_rqr_id": 4567
+                }
+              ],
+              "sold_quote_mapping": [
+                {
+                  "quote_id": 12345,
+                  "sold_quote_id": 475689,
+                  "instruction_set_id": "adadadadff151"
+                }
+              ],
+              "warsk_mapping": [
+                {
+                  "quote_id": 12345,
+                  "warsk_quote_id": 12345
+                }
+              ],
+              "chiro_mapping": [
+                {
+                  "associated_chiro_quote_id": 1234,
+                  "mapped_chiro_quote_id": 5679
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "title": "New Component Requirements",
+        "formatting": [
+          "red star",
+          "green star"
+        ],
+        "content": ""
+      },
+      {
+        "title": "UI → API Sequencing",
+        "formatting": [
+          "blue star"
+        ],
+        "content": ""
+      }
+    ]
+  }
+}
